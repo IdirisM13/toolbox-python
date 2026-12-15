@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section info-page"><div class="container narrow-container"><div class="breadcrumbs"><a href="{{ url_for('home', lang=lang) }}">{{ t['home'] }}</a><span>/</span><span>{{ info_title }}</span></div><article class="info-card"><span class="eyebrow">ToolBox</span><h1>{{ info_title }}</h1><p>{{ info_text }}</p><a class="btn btn-primary" href="{{ url_for('home', lang=lang) }}">{{ t['back_home'] }}</a></article></div></section>
+{% endblock %}

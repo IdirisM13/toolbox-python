@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="{{ page_description|default(t['site_tagline'])|e }}">
+  <meta property="og:title" content="{{ page_title|default('ToolBox')|e }}">
+  <meta property="og:description" content="{{ page_description|default(t['site_tagline'])|e }}">
+  <meta property="og:type" content="website">
+  <title>{{ page_title|default('ToolBox')|e }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="alternate" hreflang="ru" href="{{ request.url_root.rstrip('/') }}/ru/">
+  <link rel="alternate" hreflang="en" href="{{ request.url_root.rstrip('/') }}/en/">
+  <script>window.TOOLBOX_LANG = {{ lang|tojson }};</script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home', lang=lang) }}" aria-label="ToolBox home">
+        <span class="brand-mark">T</span><span>Tool<span class="brand-accent">Box</span><small>{{ t['site_tagline'] }}</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('home', lang=lang) }}#tools">{{ t['nav_tools'] }}</a>
+        <a href="{{ url_for('about', lang=lang) }}">{{ t['nav_about'] }}</a>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-switch" href="{% if tool is defined %}{{ url_for('tool_page', lang='en' if lang == 'ru' else 'ru', slug=tool.slug) }}{% else %}{{ url_for('home', lang='en' if lang == 'ru' else 'ru') }}{% endif %}" aria-label="Switch language">{{ 'EN' if lang == 'ru' else 'РУС' }}</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Theme">◐</button>
+        <button class="mobile-menu" type="button" aria-label="Open menu" data-mobile-menu>☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="{{ url_for('home', lang=lang) }}"><span class="brand-mark">T</span><span>Tool<span class="brand-accent">Box</span></span></a>
+      <p>{{ t['footer_note'] }}</p>
+      <div class="footer-links">
+        <a href="{{ url_for('about', lang=lang) }}">{{ t['nav_about'] }}</a>
+        <a href="{{ url_for('privacy', lang=lang) }}">{{ t['privacy_title'] }}</a>
+      </div>
+      <span class="copyright">© <span data-year></span> ToolBox</span>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

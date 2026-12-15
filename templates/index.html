@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>{{ t['hero_kicker'] }}</span>
+      <h1>{{ t['hero_title'] }}</h1>
+      <p>{{ t['hero_text'] }}</p>
+      <form class="search-box" data-search-form role="search">
+        <span class="search-icon">⌕</span>
+        <input type="search" placeholder="{{ t['search_placeholder'] }}" aria-label="{{ t['search_placeholder'] }}" data-tool-search>
+        <button type="submit">{{ t['search_button'] }}</button>
+      </form>
+      <div class="hero-meta"><span>✓ {{ 'No sign-up' if lang == 'en' else 'Без регистрации' }}</span><span>✓ {{ 'Free to use' if lang == 'en' else 'Бесплатно' }}</span><span>✓ {{ 'Works in browser' if lang == 'en' else 'Работает в браузере' }}</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      <div class="visual-card visual-card-main"><div class="visual-card-top"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span><span class="visual-label">TOOLBOX / TOOLS</span></div><div class="visual-grid"><span> Aa </span><span>{ }</span><span>▦</span><span>◉</span><span>%</span><span>⌘</span></div><div class="visual-line"></div><div class="visual-line short"></div></div>
+      <div class="floating-chip chip-top">✦ {{ '10 useful tools' if lang == 'en' else '10 полезных инструментов' }}</div>
+      <div class="floating-chip chip-bottom">⚡ {{ 'Fast & simple' if lang == 'en' else 'Быстро и просто' }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section section" id="tools">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow">{{ t['all_tools'] }}</span><h2>{{ t['popular'] }}</h2></div><span class="tool-count">10 {{ 'tools' if lang == 'en' else 'инструментов' }}</span></div>
+    <div class="category-row" data-category-filters>
+      <button class="category-pill active" type="button" data-category="all">{{ t['all_tools'] }}</button>
+      {% for category in ['text', 'developer', 'security', 'image', 'design'] %}
+      <button class="category-pill" type="button" data-category="{{ category }}">{{ t['category_' + category] }}</button>
+      {% endfor %}
+    </div>
+    <div class="tool-grid" data-tool-grid>
+      {% for tool in tools %}
+      <a class="tool-card" href="{{ url_for('tool_page', lang=lang, slug=tool.slug) }}" data-tool-card data-name="{{ (localized(tool, 'title', lang) + ' ' + localized(tool, 'desc', lang))|lower }}" data-category="{{ tool.category }}">
+        <span class="tool-icon icon-{{ tool.category }}">{{ tool.icon }}</span>
+        <span class="tool-card-title">{{ localized(tool, 'title', lang) }}</span>
+        <span class="tool-card-desc">{{ localized(tool, 'desc', lang) }}</span>
+        <span class="tool-card-link">{{ t['use_tool'] }} <span>↗</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="empty-state" data-empty-state hidden>{{ t['no_results'] }}</p>
+  </div>
+</section>
+
+<section class="feature-strip section">
+  <div class="container feature-grid">
+    <div class="feature-item"><span class="feature-icon">✧</span><div><h3>{{ 'Easy to use' if lang == 'en' else 'Просто пользоваться' }}</h3><p>{{ 'Clear interfaces and helpful controls.' if lang == 'en' else 'Понятный интерфейс и удобные элементы управления.' }}</p></div></div>
+    <div class="feature-item"><span class="feature-icon">⌁</span><div><h3>{{ 'Privacy-minded' if lang == 'en' else 'Внимание к приватности' }}</h3><p>{{ 'Most tools process your data in the browser.' if lang == 'en' else 'Большинство инструментов работают прямо в браузере.' }}</p></div></div>
+    <div class="feature-item"><span class="feature-icon">◷</span><div><h3>{{ 'Available anytime' if lang == 'en' else 'Доступно всегда' }}</h3><p>{{ 'Open a tool whenever you need it.' if lang == 'en' else 'Открывайте нужный инструмент в любое время.' }}</p></div></div>
+  </div>
+</section>
+{% endblock %}
